@@ -1,0 +1,85 @@
+<div class="modern-expedition-container">
+  
+  <div class="page-header">
+    <h1>ACTIVE EXPEDITION PLAN</h1>
+    <button class="clear-mission-btn" (click)="clearRoute()" *ngIf="routeCountries().length > 0">
+      <span class="material-symbols-outlined">delete</span>
+      CLEAR MISSION
+    </button>
+  </div>
+
+  <app-logistics-summary></app-logistics-summary>
+
+  <div class="route-manager" *ngIf="routeCountries().length > 0; else emptyRoute">
+
+    <div class="itinerary-list">
+      <div *ngFor="let country of routeCountries(); let i = index" class="waypoint-row">
+        <div class="waypoint-index">{{ (i + 1) | number:'2.0-0' }}</div>
+        
+        <img [src]="country.flags.svg" [alt]="'Flag'" class="waypoint-flag" />
+        
+        <div class="waypoint-info">
+          <h3>{{ country.name.common | uppercase }}</h3>
+          <p>{{ country.subregion || country.region | uppercase }}</p>
+        </div>
+
+        <button class="remove-btn" (click)="removeCountry(country.cca3)">
+          <span class="material-symbols-outlined">remove</span>
+          Remove from Route
+        </button>
+      </div>
+    </div>
+
+    <div class="manager-footer">
+      <button class="finalize-btn" (click)="finalizePlan()">
+        FINALIZE PLAN / GENERATE LOGISTICS PACK
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
+  <ng-template #emptyRoute>
+    <div class="empty-state">
+      <span class="material-symbols-outlined empty-icon">map</span>
+      <h3>NO WAYPOINTS ESTABLISHED</h3>
+      <p>Return to the Explorer view to select deployment zones.</p>
+      <a routerLink="/" class="btn-primary">Go to Explorer</a>
+    </div>
+  </ng-template>
+
+  <!-- Tactical Confirmation Modal -->
+  <div class="modal-overlay" *ngIf="isFinalized()">
+    <div class="tactical-modal">
+      <div class="modal-header">
+        <span class="material-symbols-outlined status-icon">check_circle</span>
+        <h2>LOGISTICS COMPILATION COMPLETE</h2>
+      </div>
+      <div class="modal-body">
+        <p class="status-msg">UPLINK SUCCESSFUL. LOGISTICS DATA PACK DOWNLOADED TO TERMINAL.</p>
+        <div class="itinerary-summary">
+          <div class="sum-row">
+            <span>MISSION SECTORS:</span>
+            <strong>{{ routeCountries().length }} COUNTRIES</strong>
+          </div>
+          <div class="sum-row">
+            <span>BORDER CHECKPOINTS:</span>
+            <strong>{{ expeditionService.landBordersToCross() }} FRONTIERS</strong>
+          </div>
+          <div class="sum-row">
+            <span>CURRENCY PACKS REQUIRED:</span>
+            <strong>{{ expeditionService.uniqueCurrencies() }} UNIQUE</strong>
+          </div>
+        </div>
+        <p class="description-text">
+          Your tactical JSON pack has been downloaded. Import this file into your navigation console or expedition unit to configure primary routes and fuel estimations.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="close-modal-btn" (click)="closeModal()">
+          DISMISS UPLINK STATUS
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

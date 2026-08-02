@@ -1,0 +1,82 @@
+<div class="dashboard-container">
+  
+  <!-- Panel Consolidado del Viaje -->
+  <app-logistics-summary></app-logistics-summary>
+  
+  <!-- Controles Modernos -->
+  <div class="search-section">
+    <app-search-bar (searchChange)="onSearch($event)"></app-search-bar>
+    <app-filter-panel 
+      (regionChange)="onRegionFilter($event)" 
+      (languageChange)="onLanguageFilter($event)"
+      (densityChange)="onDensityFilter($event)">
+    </app-filter-panel>
+  </div>
+
+  <!-- Grilla Logística de Países -->
+  <div class="catalog-grid" *ngIf="!isLoading() && !errorMsg()">
+    
+    <app-country-card 
+      *ngFor="let country of pagedCountries()" 
+      [country]="country">
+    </app-country-card>
+    
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="filteredCountries().length === 0">
+      NO ASSETS FOUND FOR CURRENT DIRECTIVES.
+    </div>
+  </div>
+
+  <!-- Paginación -->
+  <div class="pagination-bar" *ngIf="!isLoading() && !errorMsg() && totalPages() > 1">
+    <div class="pagination-info">
+      <span class="page-label">SECTOR</span>
+      <span class="page-count">{{ currentPage() }} / {{ totalPages() }}</span>
+      <span class="results-label">— {{ filteredCountries().length }} ASSETS</span>
+    </div>
+    <div class="pagination-controls">
+      <!-- Anterior -->
+      <button class="page-btn nav-btn" (click)="goToPage(1)" [disabled]="currentPage() === 1" title="First">
+        «
+      </button>
+      <button class="page-btn nav-btn" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1" title="Previous">
+        ‹
+      </button>
+
+      <!-- Elipsis izquierdo -->
+      <span class="page-ellipsis" *ngIf="pageNumbers()[0] > 1">…</span>
+
+      <!-- Números de página -->
+      <button 
+        class="page-btn" 
+        *ngFor="let n of pageNumbers()" 
+        [class.active]="n === currentPage()"
+        (click)="goToPage(n)">
+        {{ n }}
+      </button>
+
+      <!-- Elipsis derecho -->
+      <span class="page-ellipsis" *ngIf="pageNumbers()[pageNumbers().length - 1] < totalPages()">…</span>
+
+      <!-- Siguiente -->
+      <button class="page-btn nav-btn" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()" title="Next">
+        ›
+      </button>
+      <button class="page-btn nav-btn" (click)="goToPage(totalPages())" [disabled]="currentPage() === totalPages()" title="Last">
+        »
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading()">
+    <div class="spinner"></div>
+    <p>ESTABLISHING SATELLITE UPLINK... DOWNLOADING ROSTER...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-state" *ngIf="errorMsg()">
+    <p class="error-text">[{{ errorMsg() }}]</p>
+  </div>
+</div>
+

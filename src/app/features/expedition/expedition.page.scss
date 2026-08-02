@@ -1,0 +1,312 @@
+.modern-expedition-container {
+  padding: 32px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+
+    h1 {
+      color: var(--text-main);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .clear-mission-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--status-red);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+
+      &:hover {
+        opacity: 0.8;
+      }
+
+      .material-symbols-outlined {
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  .route-manager {
+    margin-top: 48px;
+
+    .itinerary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 48px;
+
+      .waypoint-row {
+        display: flex;
+        align-items: center;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        padding: 16px 24px;
+        gap: 24px;
+
+        .waypoint-index {
+          color: var(--status-green);
+          font-family: var(--font-mono);
+          font-size: 1.5rem;
+          font-weight: 700;
+        }
+
+        .waypoint-flag {
+          width: 48px;
+          height: 32px;
+          object-fit: cover;
+          border-radius: 2px;
+        }
+
+        .waypoint-info {
+          flex-grow: 1;
+
+          h3 {
+            color: var(--text-main);
+            margin: 0 0 4px 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+          }
+
+          p {
+            color: var(--text-muted);
+            margin: 0;
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+          }
+        }
+
+        .remove-btn {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          color: var(--text-muted);
+          font-family: var(--font-mono);
+          font-size: 0.85rem;
+          padding: 8px 16px;
+          border: 1px solid var(--border-color);
+          border-radius: 4px;
+          transition: all 0.2s;
+
+          &:hover {
+            color: var(--text-main);
+            background: rgba(255,255,255,0.05);
+          }
+
+          .material-symbols-outlined {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+
+    .manager-footer {
+      display: flex;
+      justify-content: flex-end;
+
+      .finalize-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--primary-orange);
+        color: white;
+        padding: 16px 32px;
+        font-weight: 600;
+        border-radius: 4px;
+        font-size: 1rem;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background: var(--primary-orange-hover);
+        }
+      }
+    }
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    background: var(--bg-card);
+    border: 1px dashed var(--border-color);
+    border-radius: 6px;
+    text-align: center;
+
+    .empty-icon {
+      font-size: 48px;
+      color: var(--border-light);
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      color: var(--text-main);
+      font-size: 1.25rem;
+      margin: 0 0 8px 0;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: var(--primary-orange);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background: var(--primary-orange-hover);
+      }
+    }
+  }
+
+  // ── MODAL TÁCTICO ──────────────────────────────────────────
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.25s ease-out;
+
+    .tactical-modal {
+      background: #151515;
+      border: 1px solid var(--primary-orange);
+      border-radius: 8px;
+      box-shadow: 0 0 32px rgba(232, 120, 64, 0.2);
+      width: 500px;
+      max-width: 90%;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        padding-bottom: 16px;
+
+        .status-icon {
+          color: var(--status-green);
+          font-size: 32px;
+        }
+
+        h2 {
+          color: #fff;
+          font-size: 1.25rem;
+          font-weight: 700;
+          letter-spacing: 1px;
+          margin: 0;
+        }
+      }
+
+      .modal-body {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .status-msg {
+          color: var(--primary-orange);
+          font-family: var(--font-mono);
+          font-size: 13px;
+          letter-spacing: 1px;
+          margin: 0;
+          text-align: left;
+        }
+
+        .itinerary-summary {
+          background: rgba(255,255,255,0.02);
+          border: 1px solid rgba(255,255,255,0.05);
+          border-radius: 6px;
+          padding: 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+
+          .sum-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-family: var(--font-mono);
+
+            span {
+              color: #777;
+            }
+
+            strong {
+              color: #ccc;
+            }
+          }
+        }
+
+        .description-text {
+          color: #888;
+          font-size: 14px;
+          line-height: 1.5;
+          margin: 0;
+          text-align: left;
+        }
+      }
+
+      .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+
+        .close-modal-btn {
+          background: transparent;
+          border: 1px solid rgba(255,255,255,0.15);
+          color: #ccc;
+          padding: 12px 24px;
+          font-family: var(--font-mono);
+          font-size: 12px;
+          font-weight: 600;
+          border-radius: 4px;
+          cursor: pointer;
+          transition: all 0.2s;
+          letter-spacing: 1px;
+
+          &:hover {
+            border-color: var(--primary-orange);
+            color: var(--primary-orange);
+            background: rgba(232, 120, 64, 0.05);
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+

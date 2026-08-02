@@ -1,0 +1,17 @@
+<div class="modern-search-bar">
+  <span class="material-symbols-outlined search-icon">search</span>
+  <input 
+    type="text" 
+    class="modern-input" 
+    placeholder="SEARCH EXPEDITION REGION OR COUNTRY DATA..." 
+    [ngModel]="searchTerm"
+    (ngModelChange)="onSearchChange($event)"
+  />
+  <button 
+    class="clear-btn" 
+    *ngIf="searchTerm" 
+    (click)="clearSearch()"
+    title="Clear Search">
+    <span class="material-symbols-outlined">close</span>
+  </button>
+</div>

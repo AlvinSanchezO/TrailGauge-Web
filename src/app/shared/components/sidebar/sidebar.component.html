@@ -1,0 +1,31 @@
+<aside class="modern-sidebar">
+  
+  <div class="sidebar-header">
+    <div class="team-avatar">
+      <img src="https://ui-avatars.com/api/?name=Alpha+Team&background=random" alt="Alpha Team" />
+    </div>
+    <div class="team-info">
+      <h3 class="team-name">Alpha Team</h3>
+      <span class="team-status">Active Session</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <!-- Map is the Explorer/Dashboard -->
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+      <span class="material-symbols-outlined nav-icon">map</span>
+      <span class="nav-label">Map</span>
+    </a>
+    
+    <!-- Itinerary is the Expedition Planner -->
+    <a routerLink="/expedition" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined nav-icon">route</span>
+      <span class="nav-label">Itinerary</span>
+    </a>
+
+
+  </nav>
+
+
+</aside>
+

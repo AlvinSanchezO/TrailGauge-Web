@@ -1,0 +1,16 @@
+<div class="borders-panel">
+  <h4 class="borders-title">LAND BORDER CROSSINGS:</h4>
+  
+  <div class="borders-grid" *ngIf="borders && borders.length > 0; else noBorders">
+    <!-- TC-DET-02: Navegación dinámica usando el código alfa (cca3) nativamente -->
+    <a *ngFor="let border of borders" 
+       [routerLink]="['/country', border]" 
+       class="border-btn">
+      [{{ border }}]
+    </a>
+  </div>
+  
+  <ng-template #noBorders>
+    <div class="no-borders-msg">ISLAND OR ENCLAVE DETECTED. NO LAND CROSSINGS.</div>
+  </ng-template>
+</div>

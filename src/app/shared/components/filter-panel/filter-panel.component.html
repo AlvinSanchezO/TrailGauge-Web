@@ -1,0 +1,44 @@
+<div class="modern-filter-panel">
+  
+  <div class="filter-group">
+    <div class="filter-label">CONTINENT</div>
+    <div class="button-group">
+      <button 
+        class="filter-btn"
+        *ngFor="let region of regions"
+        [class.active]="selectedRegion === region"
+        (click)="selectRegion(region)">
+        {{ region }}
+      </button>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <div class="filter-group flex-grow">
+      <div class="filter-label">LANGUAGE</div>
+      <div class="dropdown-container">
+      <select class="modern-select" (change)="selectLanguage($event)">
+          <option value="">ALL LANGUAGES</option>
+          <option value="English">ENGLISH</option>
+          <option value="Spanish">SPANISH</option>
+          <option value="French">FRENCH</option>
+          <option value="Arabic">ARABIC</option>
+          <option value="Portuguese">PORTUGUESE</option>
+          <option value="Russian">RUSSIAN</option>
+          <option value="Chinese">CHINESE</option>
+          <option value="German">GERMAN</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">POPULATION DENSITY</div>
+      <div class="button-group">
+        <button class="filter-btn" [class.active]="selectedDensity === 'LOW'" (click)="selectDensity('LOW')">LOW</button>
+        <button class="filter-btn" [class.active]="selectedDensity === 'MED'" (click)="selectDensity('MED')">MED</button>
+        <button class="filter-btn" [class.active]="selectedDensity === 'HIGH'" (click)="selectDensity('HIGH')">HIGH</button>
+      </div>
+    </div>
+  </div>
+
+</div>

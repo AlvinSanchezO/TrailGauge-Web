@@ -1,0 +1,117 @@
+<div class="modern-detail-container">
+  
+  <button class="back-link" (click)="goBack()">
+    <span class="material-symbols-outlined">arrow_back</span>
+    Back to Explorer
+  </button>
+
+  <div class="loading-state" *ngIf="isLoading()">
+    <div class="spinner"></div>
+    <p>ACQUIRING SATELLITE DATA...</p>
+  </div>
+
+  <div class="error-state" *ngIf="errorMsg()">
+    <p class="error-text">[{{ errorMsg() }}]</p>
+  </div>
+
+  <div class="profile-layout" *ngIf="country() as data">
+    
+    <!-- Left Column: Intel -->
+    <div class="intel-column">
+      
+      <div class="profile-header">
+        <img [src]="data.flags.svg" [alt]="data.flags.alt || 'Flag of ' + data.name.common" class="flag-img" />
+        <div>
+          <h1>{{ data.name.common | uppercase }}</h1>
+          <p class="region-text">{{ data.subregion || data.region | uppercase }}</p>
+        </div>
+      </div>
+
+      <div class="info-blocks">
+        <div class="info-block">
+          <div class="block-label">CURRENCIES</div>
+          <div class="block-value">{{ getCurrencyNames(data.currencies) }}</div>
+        </div>
+
+        <div class="info-block">
+          <div class="block-label">LANGUAGES</div>
+          <div class="block-value">{{ getLanguageNames(data.languages) }}</div>
+        </div>
+
+        <div class="info-block">
+          <div class="block-label">TIME ZONE</div>
+          <div class="block-value">{{ data.timezones?.[0] || 'UTC' }}</div>
+        </div>
+      </div>
+
+      <div class="readiness-section">
+        <h3>TERRAIN READINESS</h3>
+        
+        <div class="progress-item">
+          <div class="progress-labels">
+            <span>OFF-ROAD (DESERT)</span>
+            <span>85%</span>
+          </div>
+          <div class="progress-bar"><div class="fill" style="width: 85%; background: var(--primary-orange)"></div></div>
+        </div>
+
+        <div class="progress-item">
+          <div class="progress-labels">
+            <span>ALTITUDE</span>
+            <span>40%</span>
+          </div>
+          <div class="progress-bar"><div class="fill" style="width: 40%; background: var(--status-green)"></div></div>
+        </div>
+
+        <div class="progress-item">
+          <div class="progress-labels">
+            <span>MUD & WATER</span>
+            <span>20%</span>
+          </div>
+          <div class="progress-bar"><div class="fill" style="width: 20%; background: var(--text-muted)"></div></div>
+        </div>
+      </div>
+
+      <div class="met-report">
+        <div class="met-header">
+          <span class="material-symbols-outlined">cloud</span>
+          MET REPORT (LIVE)
+        </div>
+        <div class="met-body" *ngIf="weather() as w; else loadingWeather">
+          {{ w.desc }}. TEMPERATURE IS {{ w.temp }}°C with wind speeds up to {{ w.wind }} km/h.
+        </div>
+        <ng-template #loadingWeather>
+          <div class="met-body">
+            CONNECTING METEOROLOGICAL SATELLITE...
+          </div>
+        </ng-template>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Map & Logistics -->
+    <div class="logistics-column">
+      <div class="map-placeholder">
+        <app-leaflet-map
+          [latlng]="data.latlng"
+          [countryName]="data.name.common">
+        </app-leaflet-map>
+      </div>
+
+      <div class="logistics-grid">
+        <div class="logistics-box">
+          <app-border-crossings [borders]="data.borders"></app-border-crossings>
+        </div>
+        <div class="logistics-box" [class.disabled-box]="!isCountryInRoute()">
+          <div class="box-label">NEXT WAYPOINT</div>
+          <div class="box-value">{{ nextWaypoint() }}</div>
+        </div>
+        <div class="logistics-box" [class.disabled-box]="!isCountryInRoute() || nextWaypoint() === 'END OF ROUTE' || nextWaypoint() === 'UNASSIGNED'">
+          <div class="box-label">FUEL STOPS</div>
+          <div class="box-value">{{ fuelStops() }}</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

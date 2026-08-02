@@ -1,0 +1,99 @@
+.modern-filter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 32px;
+
+  // Fila inferior: Language + Population Density
+  .filter-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &.flex-grow {
+      flex-grow: 1;
+      min-width: 180px;
+    }
+  }
+
+  .filter-label {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .button-group {
+    display: flex;
+    flex-wrap: wrap;   // ← permite que los botones rompan línea
+    gap: 0;
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 20px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+
+      &:first-child { border-radius: 4px 0 0 4px; }
+      &:last-child  { border-radius: 0 4px 4px 0; }
+
+      /* Avoid double borders */
+      &:not(:last-child) { border-right: none; }
+
+      &:hover {
+        background: rgba(255,255,255,0.05);
+      }
+
+      &.active {
+        background: #314227;
+        border-color: #4ade80;
+        color: #4ade80;
+        border-right: 1px solid #4ade80;
+        & + .filter-btn { border-left: none; }
+      }
+    }
+  }
+
+  .dropdown-container {
+    width: 100%;
+
+    .modern-select {
+      width: 100%;
+      background-color: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23a1a1aa" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+      background-repeat: no-repeat;
+      background-position-x: 98%;
+      background-position-y: 5px;
+
+      &:focus { border-color: var(--text-muted); }
+
+      option { background-color: var(--bg-dark); }
+    }
+  }
+}
+

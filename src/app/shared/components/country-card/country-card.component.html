@@ -1,0 +1,34 @@
+<div class="modern-card" [routerLink]="['/country', country.cca3]">
+  <div class="card-header">
+    <img [src]="country.flags.svg" [alt]="country.flags.alt || 'Flag of ' + country.name.common" class="card-image" />
+    <div class="id-badge">{{ country.cca3 }}</div>
+  </div>
+  
+  <div class="card-body">
+    <h3 class="card-title">{{ country.name.common | uppercase }}</h3>
+    
+    <div class="card-subtitle">
+      <span class="material-symbols-outlined icon">location_on</span>
+      CAPITAL / {{ country.capital?.[0] || 'N/A' }}
+    </div>
+    
+    <div class="metrics-row">
+      <div class="metric-block">
+        <div class="metric-label">POPULATION</div>
+        <div class="metric-value">{{ country.population | number }}</div>
+      </div>
+      <div class="metric-block">
+        <div class="metric-label">TERRAIN / REGION</div>
+        <div class="metric-value">{{ country.region | uppercase }}</div>
+      </div>
+    </div>
+  </div>
+
+  <button 
+    class="action-btn" 
+    [class.added]="isAdded()" 
+    (click)="toggleRoute($event)">
+    <span class="material-symbols-outlined">{{ isAdded() ? 'check' : 'add' }}</span>
+    {{ isAdded() ? 'ROUTE ADDED' : 'ADD TO ROUTE' }}
+  </button>
+</div>

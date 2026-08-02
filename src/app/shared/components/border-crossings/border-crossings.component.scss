@@ -1,0 +1,48 @@
+.borders-panel {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 16px;
+  border-radius: 4px;
+  
+  .borders-title {
+    color: #888;
+    font-size: 0.9rem;
+    font-family: monospace;
+    letter-spacing: 1px;
+    margin: 0 0 16px 0;
+  }
+
+  .borders-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .border-btn {
+      background: #2a2a2a;
+      color: #d2b48c; // Desert tan
+      border: 1px solid #444;
+      padding: 8px 16px;
+      text-decoration: none;
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      transition: all 0.2s;
+      border-radius: 2px;
+
+      &:hover {
+        background: #ff9800;
+        color: #111;
+        border-color: #ff9800;
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  .no-borders-msg {
+    color: #666;
+    font-family: monospace;
+    font-style: italic;
+    background: #111;
+    padding: 12px;
+    border-left: 3px solid #666;
+  }
+}

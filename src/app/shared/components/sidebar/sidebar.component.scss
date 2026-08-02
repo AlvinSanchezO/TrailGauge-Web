@@ -1,0 +1,130 @@
+.modern-sidebar {
+  width: 260px;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 0;
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 24px 32px 24px;
+    border-bottom: 1px solid var(--border-color);
+
+    .team-avatar img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .team-info {
+      display: flex;
+      flex-direction: column;
+
+      .team-name {
+        font-weight: 600;
+        font-size: 1rem;
+        color: var(--primary-orange);
+      }
+      .team-status {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+      }
+    }
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 12px;
+    gap: 8px;
+    flex-grow: 1;
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.2s;
+
+      .nav-icon {
+        font-size: 1.25rem;
+      }
+
+      &:hover:not(.disabled) {
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      &.active {
+        background-color: #314227; /* Greenish tint from mockup */
+        color: #4ade80;
+
+        .nav-icon {
+          color: #4ade80;
+        }
+      }
+
+      &.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .sidebar-footer {
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .new-mission-btn {
+      background-color: var(--primary-orange);
+      color: white;
+      font-weight: 600;
+      padding: 12px;
+      border-radius: 4px;
+      width: 100%;
+      text-align: center;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background-color: var(--primary-orange-hover);
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      .footer-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--text-main);
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.2s;
+        
+        span {
+          font-size: 1.25rem;
+          color: var(--text-muted);
+        }
+
+        &:hover {
+          color: var(--primary-orange);
+          span { color: var(--primary-orange); }
+        }
+      }
+    }
+  }
+}

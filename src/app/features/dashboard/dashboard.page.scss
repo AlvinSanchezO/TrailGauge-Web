@@ -1,0 +1,143 @@
+.dashboard-container {
+  padding: 32px 48px;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  .search-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .empty-state, .loading-state, .error-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #111;
+    border: 1px dashed #444;
+    font-family: monospace;
+    color: #888;
+    letter-spacing: 2px;
+  }
+
+  .loading-state {
+    color: #d2b48c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(210, 180, 140, 0.3);
+      border-radius: 50%;
+      border-top-color: #d2b48c;
+      animation: spin 1s ease-in-out infinite;
+    }
+  }
+
+  .error-text {
+    color: #ff3333;
+    font-weight: bold;
+  }
+
+  // ── PAGINACIÓN ──────────────────────────────────────────────
+  .pagination-bar {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 0 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+    .pagination-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #666;
+
+      .page-label {
+        color: #e87840;
+        font-weight: 700;
+      }
+
+      .page-count {
+        color: #ccc;
+        font-size: 13px;
+      }
+
+      .results-label {
+        color: #555;
+      }
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      .page-btn {
+        min-width: 40px;
+        height: 40px;
+        padding: 0 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        color: #aaa;
+        font-family: 'Courier New', monospace;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        letter-spacing: 1px;
+
+        &:hover:not(:disabled) {
+          background: rgba(232, 120, 64, 0.15);
+          border-color: rgba(232, 120, 64, 0.4);
+          color: #e87840;
+          transform: translateY(-1px);
+        }
+
+        &.active {
+          background: #e87840;
+          border-color: #e87840;
+          color: #fff;
+          font-weight: 700;
+          box-shadow: 0 0 16px rgba(232, 120, 64, 0.4);
+        }
+
+        &:disabled {
+          opacity: 0.25;
+          cursor: not-allowed;
+        }
+
+        &.nav-btn {
+          font-size: 18px;
+          color: #777;
+        }
+      }
+
+      .page-ellipsis {
+        color: #555;
+        font-size: 14px;
+        padding: 0 4px;
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+

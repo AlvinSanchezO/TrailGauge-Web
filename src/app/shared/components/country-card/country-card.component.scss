@@ -1,0 +1,130 @@
+.modern-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--text-muted);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  }
+
+  .card-header {
+    position: relative;
+    height: 160px;
+    background-color: var(--bg-dark);
+    border-bottom: 1px solid var(--border-color);
+
+    .card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      /* Add a gradient overlay to make it look like mockup */
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+    }
+
+    .id-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.6);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
+    }
+  }
+
+  .card-body {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+
+    .card-title {
+      color: var(--text-main);
+      font-size: 1.25rem;
+      margin: 0 0 4px 0;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .card-subtitle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      margin-bottom: 24px;
+      
+      .icon {
+        font-size: 1rem;
+      }
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: auto;
+      
+      .metric-block {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        .metric-label {
+          color: var(--text-muted);
+          font-size: 0.7rem;
+          font-family: var(--font-mono);
+          letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+          color: var(--text-main);
+          font-size: 0.9rem;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  .action-btn {
+    width: 100%;
+    background: var(--primary-orange);
+    color: white;
+    padding: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+
+    &:hover {
+      background: var(--primary-orange-hover);
+    }
+
+    &.added {
+      background: #314227; /* Green tint */
+      color: var(--status-green);
+
+      &:hover {
+        background: #3d5231;
+      }
+    }
+  }
+}

@@ -1,1 +1,67 @@
-/* You can add global styles to this file, and also import other style files */
+/* TrailGauge Web - Global Styles */
+
+:root {
+  --bg-dark: #121212;
+  --bg-sidebar: #1A1A1A;
+  --bg-card: #242424;
+  --bg-card-hover: #2A2A2A;
+  
+  --primary-orange: #ea580c;
+  --primary-orange-hover: #c2410c;
+  
+  --status-green: #4ade80;
+  --status-red: #ef4444;
+  
+  --text-main: #ffffff;
+  --text-muted: #a1a1aa;
+  
+  --border-color: #333333;
+  --border-light: #444444;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Material Symbols alignment */
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24;
+  vertical-align: middle;
+}
